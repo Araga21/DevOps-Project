@@ -87,9 +87,9 @@
 
 			<!-- Plugin JaCoCo pour le coverage -->
 			<plugin>
-			<!--	<groupId>org.jacoco</groupId>
+				<groupId>org.jacoco</groupId>
 				<artifactId>jacoco-maven-plugin</artifactId>
-				<version>0.8.8</version>-->
+				<version>0.8.8</version>
 				<executions>
 					<!-- Phase de préparation pour générer le rapport de coverage -->
 					<execution>
