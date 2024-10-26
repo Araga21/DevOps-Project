@@ -86,11 +86,11 @@
 			</plugin>
 
 			<!-- Plugin JaCoCo pour le coverage -->
-			<plugin>
+			<!--<plugin>
 				<groupId>org.jacoco</groupId>
 				<artifactId>jacoco-maven-plugin</artifactId>
 				<version>0.8.8</version>
-				<executions>
+				<executions>-->
 					<!-- Phase de préparation pour générer le rapport de coverage -->
 					<execution>
 						<goals>
