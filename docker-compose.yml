@@ -2,11 +2,12 @@ version: '3.8'
 
 services:
   mysqldb:
-    image: mysql:5.7
+    container_name: mysql-container
+    image: ce05b5325040  # Utilise directement le conteneur basé sur cet ID
     restart: unless-stopped
     environment: 
-      - MYSQL_ROOT_PASSWORD=
-      - MYSQL_DATABASE=stationSki_db
+      - MYSQL_ROOT_PASSWORD=naruto
+      - MYSQL_DATABASE=stationSki
     ports:
       - 3306:3306
     volumes:
@@ -21,9 +22,9 @@ services:
       - 8082:8082
     environment:
       SPRING_APPLICATION_JSON: '{
-        "spring.datasource.url" : "jdbc:mysql://mysqldb:3306/stationSki_db?createDatabaseIfNotExist=true",
+        "spring.datasource.url" : "jdbc:mysql://mysqldb:3306/stationSki?createDatabaseIfNotExist=true",
         "spring.datasource.username" : "root",
-        "spring.datasource.password" : null,
+        "spring.datasource.password" : "naruto",
         "spring.jpa.properties.hibernate.dialect" : "org.hibernate.dialect.MySQL5InnoDBDialect",
         "spring.jpa.hibernate.ddl-auto" : "update"
       }'
