@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
   mysqldb:
-    container_name: mysql-container
+    container_name: mysql
     image: mysql:latest  # Spécifie la version de l'image pour éviter toute ambiguïté
     restart: unless-stopped
     environment: 
