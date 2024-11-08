@@ -81,13 +81,24 @@ pipeline {
          stage('Deploy with Docker Compose') {
             steps {
               script {
+              sh 'docker compose down'
               // List the contents of the current directory to confirm the presence of docker-compose.yml
-              sh 'ls -la'
+              //sh 'ls -la'
               // Run Docker Compose to bring up services from the file in the repository
               sh 'docker-compose up -d --build'
                 }
             }
         }
+        stage('Send Email Notification') {
+                    steps {
+                        script {
+                            // Envoi d'un email de notification
+                            mail to: 'adel.baccouche21@gmail.com',
+                                 subject: 'Jenkins Notification: Docker Image Pushed',
+                                 body: 'A new Docker image has been successfully pushed to DockerHub.'
+                        }
+                    }
+                }
     }
 
     post {
