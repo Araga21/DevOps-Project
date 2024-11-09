@@ -1,0 +1,14 @@
+<settings>
+    <servers>
+        <server>
+            <id>deploymentRepo</id>
+            <username>admin</username>
+            <password>nexus</password>
+        </server>
+        <server>
+            <id>deploymentRepoSnapshots</id>
+            <username>admin</username>
+            <password>nexus</password>
+        </server>
+    </servers>
+</settings>
