@@ -7,7 +7,7 @@ pipeline {
     }
 
     environment {
-        SONAR_HOST_URL = 'http://192.168.1.52:9000'
+        SONAR_HOST_URL = 'http://192.168.1.60:9000'
         SONAR_TOKEN = credentials('sonar')
     }
 
@@ -51,7 +51,7 @@ pipeline {
 
         stage('Deploy to Nexus') {
             steps {
-                sh 'mvn deploy -DskipTests -DaltDeploymentRepository=deploymentRepo::default::http://192.168.1.52:8081/repository/maven-releases/'
+                sh 'mvn deploy -DskipTests -DaltDeploymentRepository=deploymentRepo::default::http://192.168.1.60:8081/repository/maven-releases/'
             }
         }
 
