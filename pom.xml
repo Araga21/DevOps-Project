@@ -113,11 +113,7 @@
     <distributionManagement>
         <repository>
             <id>nexus-repo-releases</id>
-            <url>http://192.168.56.50:8081/repository/maven-releases-new/</url>
+            <url>http://192.168.56.50:8081/repository/ski/</url>
         </repository>
-        <snapshotRepository>
-            <id>nexus-repo-snapshots</id>
-            <url>http://192.168.56.50:8081/repository/maven-releases-new/</url>
-        </snapshotRepository>
     </distributionManagement>
 </project>
