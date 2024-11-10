@@ -18,7 +18,7 @@ services:
       - /home/mysql/data:/var/lib/mysql
 
   spring_app:
-    image: youssefalmia/5twin5-g7-skistation:latest
+    image: rahmabounawara/ski:latest  # Updated image to use the one from Docker Hub
     container_name: SkiStation
     restart: on-failure
     networks:
