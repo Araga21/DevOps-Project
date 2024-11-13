@@ -130,6 +130,7 @@ pipeline {
                                 }
     }
 
+
     post {
         always {
             cleanWs()  // Nettoyage de l'espace de travail après l'exécution du pipeline
