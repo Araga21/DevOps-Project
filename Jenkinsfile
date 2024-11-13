@@ -21,6 +21,12 @@ pipeline {
                     url: 'https://github.com/Araga21/DevOps-Project.git'
             }
         }
+        stage('Security Scan: Nmap') {
+                    steps {
+                        echo "Starting Nmap security scan..."
+                        sh 'nmap -sT -p 1-65535 -v 192.168.1.50'
+                    }
+                }
 
 
         stage('Compile') {
@@ -90,16 +96,7 @@ pipeline {
                 }
             }
         }
-        stage('Send Email Notification') {
-                    steps {
-                        script {
-                            // Envoi d'un email de notification
-                            mail to: 'adel.baccouche21@gmail.com',
-                                 subject: 'Jenkins Notification: Docker Image Pushed',
-                                 body: 'A new Docker image has been successfully pushed to DockerHub.'
-                        }
-                    }
-                }
+
 
                             stage('Check and Start Prometheus') {
                                 steps {
