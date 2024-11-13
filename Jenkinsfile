@@ -100,7 +100,7 @@ pipeline {
                         }
                     }
                 }
-                }
+
                             stage('Check and Start Prometheus') {
                                 steps {
                                     script {
