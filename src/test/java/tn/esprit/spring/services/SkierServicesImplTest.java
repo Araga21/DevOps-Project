@@ -12,6 +12,7 @@ import tn.esprit.spring.repositories.*;
 
 import java.time.LocalDate;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
@@ -61,6 +62,63 @@ class SkierServicesImplTest {
         assertEquals(LocalDate.of(2025, 1, 1), result.getSubscription().getEndDate());
         verify(skierRepository, times(1)).save(skier);
     }
+    @Test
+    void testAssignSkierToPiste() {
+        Long skierId = 1L;
+        Long pisteId = 1L;
 
+        Skier skier = new Skier();
+        skier.setNumSkier(skierId);
+        skier.setPistes(new HashSet<>());
 
+        Piste piste = new Piste();
+        piste.setNumPiste(pisteId);
+
+        when(skierRepository.findById(skierId)).thenReturn(Optional.of(skier));
+        when(pisteRepository.findById(pisteId)).thenReturn(Optional.of(piste));
+        when(skierRepository.save(skier)).thenReturn(skier);
+
+        Skier result = skierServices.assignSkierToPiste(skierId, pisteId);
+
+        assertNotNull(result);
+        assertTrue(result.getPistes().contains(piste));
+        verify(skierRepository, times(1)).save(skier);
+    }
+    @Test
+    void testRemoveSkier() {
+        Long skierId = 1L;
+
+        doNothing().when(skierRepository).deleteById(skierId);
+
+        skierServices.removeSkier(skierId);
+
+        verify(skierRepository, times(1)).deleteById(skierId);
+    }
+    @Test
+    void testRetrieveSkier() {
+        Long skierId = 1L;
+
+        Skier skier = new Skier();
+        skier.setNumSkier(skierId);
+
+        when(skierRepository.findById(skierId)).thenReturn(Optional.of(skier));
+
+        Skier result = skierServices.retrieveSkier(skierId);
+
+        assertNotNull(result);
+        assertEquals(skierId, result.getNumSkier());
+        verify(skierRepository, times(1)).findById(skierId);
+    }
+
+    @Test
+    void testRetrieveSkierNotFound() {
+        Long skierId = 1L;
+
+        when(skierRepository.findById(skierId)).thenReturn(Optional.empty());
+
+        Skier result = skierServices.retrieveSkier(skierId);
+
+        assertNull(result);
+        verify(skierRepository, times(1)).findById(skierId);
+    }
 }
