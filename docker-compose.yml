@@ -1,37 +1,24 @@
-version: "3"
-services:
-  mysqldb:
-    container_name: mysqldb
-    image: mysql/mysql-server:8.0
-    restart: unless-stopped
-    ports:
-      - 3306:3306
-    networks:
-      - mynetwork
-    environment:
-      - MYSQL_ROOT_PASSWORD=root
-      - MYSQL_DATABASE=stationSki
-      - MYSQL_USER=user
-      - MYSQL_PASSWORD=pwd
-      - MYSQL_ROOT_HOST="%"
-    volumes:
-      - /home/mysql/data:/var/lib/mysql
+version: '3.3'
 
-  spring_app:
-    image: rahmabounawara/ski:latest  # Updated image to use the one from Docker Hub
-    container_name: SkiStation
-    restart: on-failure
-    networks:
-      - mynetwork
+services:
+  mysql:
+    image: mysql:5.7
     environment:
-      - spring.datasource.url=jdbc:mysql://mysqldb:3306/stationSki?createDatabaseIfNotExist=true
-      - spring.datasource.username=root
-      - spring.datasource.password=root
+      MYSQL_ROOT_PASSWORD: Ayouda123
+      MYSQL_DATABASE: ski
+      MYSQL_USER: rahma
+      MYSQL_PASSWORD: Ayouda123
+    ports:
+      - "3307:3306"  # Expose MySQL on host port 3307
+
+  gestion-station-ski-backend:
+    image: rahmabounawara/ski:latest  # Updated to use the new repository image
     ports:
       - "8089:8089"
     depends_on:
-      - mysqldb
-
-networks:
-  mynetwork:
-    driver: bridge
+      - mysql
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/ski?createDatabaseIfNotExist=true
+      SPRING_DATASOURCE_USERNAME: rahma
+      SPRING_DATASOURCE_PASSWORD: Ayouda123
+      SPRING_SERVER_PORT: 8089
