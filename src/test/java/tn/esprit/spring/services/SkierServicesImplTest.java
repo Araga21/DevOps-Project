@@ -5,35 +5,27 @@ import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.ActiveProfiles;
-import tn.esprit.spring.entities.*;
-import tn.esprit.spring.repositories.*;
+import tn.esprit.spring.entities.Piste;
+import tn.esprit.spring.entities.Skier;
+import tn.esprit.spring.entities.Subscription;
+import tn.esprit.spring.entities.TypeSubscription;
+import tn.esprit.spring.repositories.IPisteRepository;
+import tn.esprit.spring.repositories.ISkierRepository;
+import tn.esprit.spring.repositories.ISubscriptionRepository;
 
 import java.time.LocalDate;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Optional;
-import java.util.Set;
+import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-@SpringBootTest
-@ActiveProfiles("test") // Activates the test profile
-class SkierServicesImplTest {
+public class SkierServicesImplTest {
 
     @Mock
     private ISkierRepository skierRepository;
 
     @Mock
     private ISubscriptionRepository subscriptionRepository;
-
-    @Mock
-    private ICourseRepository courseRepository;
-
-    @Mock
-    private IRegistrationRepository registrationRepository;
 
     @Mock
     private IPisteRepository pisteRepository;
@@ -62,11 +54,11 @@ class SkierServicesImplTest {
         assertEquals(LocalDate.of(2025, 1, 1), result.getSubscription().getEndDate());
         verify(skierRepository, times(1)).save(skier);
     }
+
     @Test
     void testAssignSkierToPiste() {
         Long skierId = 1L;
         Long pisteId = 1L;
-
         Skier skier = new Skier();
         skier.setNumSkier(skierId);
         skier.setPistes(new HashSet<>());
@@ -84,20 +76,20 @@ class SkierServicesImplTest {
         assertTrue(result.getPistes().contains(piste));
         verify(skierRepository, times(1)).save(skier);
     }
+
     @Test
     void testRemoveSkier() {
         Long skierId = 1L;
-
         doNothing().when(skierRepository).deleteById(skierId);
 
         skierServices.removeSkier(skierId);
 
         verify(skierRepository, times(1)).deleteById(skierId);
     }
+
     @Test
     void testRetrieveSkier() {
         Long skierId = 1L;
-
         Skier skier = new Skier();
         skier.setNumSkier(skierId);
 
@@ -113,7 +105,6 @@ class SkierServicesImplTest {
     @Test
     void testRetrieveSkierNotFound() {
         Long skierId = 1L;
-
         when(skierRepository.findById(skierId)).thenReturn(Optional.empty());
 
         Skier result = skierServices.retrieveSkier(skierId);
@@ -121,4 +112,18 @@ class SkierServicesImplTest {
         assertNull(result);
         verify(skierRepository, times(1)).findById(skierId);
     }
+
+
+
+    @Test
+    void testRetrieveAllSkiersEmpty() {
+        when(skierRepository.findAll()).thenReturn(Collections.emptyList());
+
+        List<Skier> result = skierServices.retrieveAllSkiers();
+
+        assertTrue(result.isEmpty());
+        verify(skierRepository, times(1)).findAll();
+    }
+
+
 }
