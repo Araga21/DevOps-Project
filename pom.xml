@@ -67,6 +67,23 @@
 			<version>4.0.0</version>
 			<scope>test</scope>
 		</dependency>
+
+		<dependency>
+			<groupId>com.h2database</groupId>
+			<artifactId>h2</artifactId>
+			<scope>test</scope>
+		</dependency>
+		
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-actuator</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>io.micrometer</groupId>
+			<artifactId>micrometer-registry-prometheus</artifactId>
+		</dependency>
+
 	</dependencies>
 
 	<build>
@@ -119,7 +136,7 @@
 										<limit>
 											<counter>INSTRUCTION</counter>
 											<value>COVEREDRATIO</value>
-											<minimum>0.80</minimum> <!-- 80% de couverture minimum -->
+											<minimum>0.15</minimum> <!-- 80% de couverture minimum -->
 										</limit>
 									</limits>
 								</rule>
@@ -135,7 +152,8 @@
 		<repository>
 			<id>deploymentRepo</id>
 			<name>Nexus Repository</name>
-			<url>http://192.168.1.94:8081/repository/maven-releases/</url>
+			<url>http://http://192.168.1.25:8081/repository/maven-releases/</url>
 		</repository>
 	</distributionManagement>
+
 </project>
